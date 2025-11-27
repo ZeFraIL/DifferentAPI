@@ -1,0 +1,317 @@
+@startuml
+class zeev.fraiman.differentapi.SomethingOriginal {
+# void onCreate(Bundle)
+}
+
+class zeev.fraiman.differentapi.BookResultsActivity {
+- RecyclerView recyclerView
+- ProgressBar progressBar
+- BookAdapter adapter
+- List<Book> bookList
+# void onCreate(Bundle)
+- void fetchBooks(String)
++ void onItemClick(Book)
+}
+
+
+class zeev.fraiman.differentapi.HistoryFragment {
+- Button fetchButton
+- TextView resultText
+- ProgressBar progressBar
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchHistoryForToday()
+}
+
+
+class zeev.fraiman.differentapi.AirportResultsActivity {
+- {static} String API_KEY
+- TextView fromAirportsResults
+- ProgressBar progressBar
+# void onCreate(Bundle)
+- void fetchAllAirportsSequentially(String,String)
+- String fetchAirportsForCity(String)
+}
+
+
+class zeev.fraiman.differentapi.JokeFragment {
+- Spinner languageSpinner
+- Button fetchButton
+- TextView jokeTextView
+- ProgressBar progressBar
+- String[] languageCodes
++ void onCreate(Bundle)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchRandomJoke()
+}
+
+
+class zeev.fraiman.differentapi.DetailedWeatherActivity {
+- {static} String API_KEY
+- TextView locationName
+- ImageView weatherIcon
+- ProgressBar progressBar
+# void onCreate(Bundle)
+- void fetchDetailedWeather(String)
+- Bitmap downloadIcon(String)
+- String formatTime(long)
+}
+
+
+class zeev.fraiman.differentapi.RickAndMortyFragment {
+- Button fetchButton
+- ImageView characterImage
+- TextView characterInfoText
+- ProgressBar progressBar
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchRandomCharacter()
+- Bitmap downloadImage(String)
+}
+
+
+class zeev.fraiman.differentapi.BookAdapter {
+- List<Book> books
+- OnItemClickListener listener
++ BookViewHolder onCreateViewHolder(ViewGroup,int)
++ void onBindViewHolder(BookViewHolder,int)
++ int getItemCount()
+}
+
+
+interface zeev.fraiman.differentapi.BookAdapter$OnItemClickListener {
+~ void onItemClick(Book)
+}
+
+class zeev.fraiman.differentapi.BookAdapter$BookViewHolder {
+- TextView titleTextView
+- TextView authorTextView
++ void bind(Book,OnItemClickListener)
+}
+
+
+class zeev.fraiman.differentapi.CurrencyConverterFragment {
+- Spinner fromCurrencySpinner
+- EditText amountEditText
+- TextView resultTextView
+- Button convertButton
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchCurrencies()
+- void performConversion()
+}
+
+
+class zeev.fraiman.differentapi.Place {
+- String name
+- String address
+- int distance
++ String getName()
++ String getAddress()
++ int getDistance()
+}
+
+
+class zeev.fraiman.differentapi.Start {
+# void onCreate(Bundle)
+}
+
+class zeev.fraiman.differentapi.Education {
+# void onCreate(Bundle)
+}
+
+class zeev.fraiman.differentapi.Book {
+- String title
+- String author
+- String readUrl
++ String getTitle()
++ String getAuthor()
++ String getReadUrl()
+}
+
+
+class zeev.fraiman.differentapi.PlacesResultsActivity {
+- {static} String API_KEY
+- RecyclerView recyclerView
+- ProgressBar progressBar
+- PlaceAdapter adapter
+- List<Place> placeList
+# void onCreate(Bundle)
+- void fetchPlaces(double,double,int,String)
++ void onItemClick(Place)
+}
+
+
+class zeev.fraiman.differentapi.Junction {
+# void onCreate(Bundle)
++ void goToEducation(View)
++ void goToTrips(View)
++ void goToFreeTime(View)
++ void goToSomethingOriginal(View)
+}
+
+class zeev.fraiman.differentapi.BookSearchFragment {
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+}
+
+class zeev.fraiman.differentapi.MapPickerActivity {
+- MapView map
+- FusedLocationProviderClient fusedLocationClient
++ void onCreate(Bundle)
+- void centerMapOnUserLocation()
++ void onResume()
++ void onPause()
+}
+
+
+class zeev.fraiman.differentapi.DefinitionActivity {
+- TextView wordTitle
+- ProgressBar progressBar
+# void onCreate(Bundle)
+- void fetchDefinition(String)
+}
+
+
+class zeev.fraiman.differentapi.ApodFragment {
+- {static} String NASA_API_KEY
+- Button fetchButton
+- ImageView apodImage
+- TextView apodDescription
+- ProgressBar progressBar
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchApod()
+- Bitmap downloadImage(String)
+}
+
+
+class zeev.fraiman.differentapi.FreeTime {
+# void onCreate(Bundle)
+}
+
+class zeev.fraiman.differentapi.QuoteFragment {
+- Button fetchButton
+- TextView quoteTextView
+- ProgressBar progressBar
+- ConstraintLayout quoteContainer
+- ImageButton closeQuoteButton
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchRandomQuote()
+}
+
+
+class zeev.fraiman.differentapi.Trips {
+# void onCreate(Bundle)
+}
+
+class zeev.fraiman.differentapi.PeopleInSpaceFragment {
+- Button fetchButton
+- TextView peopleListText
+- ProgressBar progressBar
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchPeopleInSpace()
+}
+
+
+class zeev.fraiman.differentapi.PlacesSearchFragment {
+- EditText radiusInput
+- Spinner categorySpinner
+- ActivityResultLauncher<Intent> mapPickerLauncher
+- String[] categoryValues
++ void onCreate(Bundle)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void proceedWithSearch(double,double)
+}
+
+
+class zeev.fraiman.differentapi.PlaceAdapter {
+- List<Place> places
+- OnItemClickListener listener
++ PlaceViewHolder onCreateViewHolder(ViewGroup,int)
++ void onBindViewHolder(PlaceViewHolder,int)
++ int getItemCount()
+}
+
+
+interface zeev.fraiman.differentapi.PlaceAdapter$OnItemClickListener {
+~ void onItemClick(Place)
+}
+
+class zeev.fraiman.differentapi.PlaceAdapter$PlaceViewHolder {
+- TextView nameTextView
++ void bind(Place,OnItemClickListener)
+}
+
+
+class zeev.fraiman.differentapi.AirportSearchFragment {
+- EditText fromCityInput
+- Button searchButton
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+}
+
+
+class zeev.fraiman.differentapi.DictionarySearchFragment {
+- EditText wordInput
+- Button searchButton
+- TextView resultText
+- ProgressBar progressBar
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void fetchDefinition(String)
+}
+
+
+class zeev.fraiman.differentapi.WeatherReport {
+- {static} String API_KEY
+- TextView locationName
+- ProgressBar progressBar
+# void onCreate(Bundle)
+- void fetchWeather(String,String)
+}
+
+
+class zeev.fraiman.differentapi.WeatherOptionsFragment {
+- FusedLocationProviderClient fusedLocationClient
+- ActivityResultLauncher<String> requestPermissionLauncher
++ void onCreate(Bundle)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void handleGpsClick()
+- void getCurrentLocation()
+- void showInputDialog(String,Class<?>)
+- void launchActivity(Class<?>,String,String)
+}
+
+
+
+
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.SomethingOriginal
+zeev.fraiman.differentapi.OnItemClickListener <|.. zeev.fraiman.differentapi.BookResultsActivity
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.BookResultsActivity
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.HistoryFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.AirportResultsActivity
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.JokeFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.DetailedWeatherActivity
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.RickAndMortyFragment
+zeev.fraiman.differentapi.Adapter <|-- zeev.fraiman.differentapi.BookAdapter
+zeev.fraiman.differentapi.BookAdapter +.. zeev.fraiman.differentapi.BookAdapter$OnItemClickListener
+zeev.fraiman.differentapi.BookAdapter +.. zeev.fraiman.differentapi.BookAdapter$BookViewHolder
+zeev.fraiman.differentapi.ViewHolder <|-- zeev.fraiman.differentapi.BookAdapter$BookViewHolder
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.CurrencyConverterFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.Start
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.Education
+zeev.fraiman.differentapi.OnItemClickListener <|.. zeev.fraiman.differentapi.PlacesResultsActivity
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.PlacesResultsActivity
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.Junction
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.BookSearchFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.MapPickerActivity
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.DefinitionActivity
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.ApodFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.FreeTime
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.QuoteFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.Trips
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.PeopleInSpaceFragment
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.PlacesSearchFragment
+zeev.fraiman.differentapi.Adapter <|-- zeev.fraiman.differentapi.PlaceAdapter
+zeev.fraiman.differentapi.PlaceAdapter +.. zeev.fraiman.differentapi.PlaceAdapter$OnItemClickListener
+zeev.fraiman.differentapi.PlaceAdapter +.. zeev.fraiman.differentapi.PlaceAdapter$PlaceViewHolder
+zeev.fraiman.differentapi.ViewHolder <|-- zeev.fraiman.differentapi.PlaceAdapter$PlaceViewHolder
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.AirportSearchFragment
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.DictionarySearchFragment
+androidx.appcompat.app.AppCompatActivity <|-- zeev.fraiman.differentapi.WeatherReport
+androidx.fragment.app.Fragment <|-- zeev.fraiman.differentapi.WeatherOptionsFragment
+@enduml

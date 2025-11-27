@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Junction">
+
+    <ImageView
+        android:id="@+id/junction_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/api_junction"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/top_left_clickable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="goToEducation"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="@+id/junction_image"
+        app:layout_constraintStart_toStartOf="@+id/junction_image"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_horizontal" />
+
+    <View
+        android:id="@+id/top_right_clickable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="goToTrips"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="@+id/junction_image"
+        app:layout_constraintStart_toEndOf="@+id/guideline_vertical"
+        app:layout_constraintEnd_toEndOf="@+id/junction_image"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_horizontal" />
+
+    <View
+        android:id="@+id/bottom_left_clickable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="goToFreeTime"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@+id/guideline_horizontal"
+        app:layout_constraintStart_toStartOf="@+id/junction_image"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+        app:layout_constraintBottom_toBottomOf="@+id/junction_image" />
+
+    <View
+        android:id="@+id/bottom_right_clickable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:onClick="goToSomethingOriginal"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@+id/guideline_horizontal"
+        app:layout_constraintStart_toEndOf="@+id/guideline_vertical"
+        app:layout_constraintEnd_toEndOf="@+id/junction_image"
+        app:layout_constraintBottom_toBottomOf="@+id/junction_image" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
